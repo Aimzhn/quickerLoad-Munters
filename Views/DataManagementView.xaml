@@ -1,0 +1,349 @@
+﻿<UserControl
+    x:Class="QuickerLoad.Views.DataManagementView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:QuickerLoad.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewModel="clr-namespace:QuickerLoad.ViewModels"
+    d:DataContext="{d:DesignInstance viewModel:DataManagementViewModel}"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <Style x:Key="menuButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#F1F1F1" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Width" Value="100" />
+            <Setter Property="Height" Value="40" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="Margin" Value="4,2,4,2" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="7">
+                            <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#009B63" />
+                    <Setter Property="Foreground" Value="#FFFFFF" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="UnifiedTextBlockStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="微软雅黑" />
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="Unifiedion" TargetType="iconPacks:PackIconMaterial">
+            <Setter Property="Width" Value="20" />
+            <Setter Property="Height" Value="20" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Orientation="Horizontal">
+
+            <Button Command="{Binding ImportCommand}" Style="{StaticResource menuButton}">
+                <StackPanel
+                    Width="100"
+                    Height="40"
+                    Orientation="Horizontal">
+                    <iconPacks:PackIconMaterial Kind="Upload" Style="{StaticResource Unifiedion}" />
+                    <TextBlock Style="{StaticResource UnifiedTextBlockStyle}" Text="加载" />
+                </StackPanel>
+            </Button>
+            <Button Command="{Binding ExportToExcelCommand}" Style="{StaticResource menuButton}">
+                <StackPanel
+                    Width="100"
+                    Height="40"
+                    Orientation="Horizontal">
+                    <iconPacks:PackIconMaterial Kind="ContentSaveAll" Style="{StaticResource Unifiedion}" />
+                    <TextBlock Style="{StaticResource UnifiedTextBlockStyle}" Text="保存" />
+                </StackPanel>
+            </Button>
+            <Button Command="{Binding DeleteAllCommand}" Style="{StaticResource menuButton}">
+                <StackPanel
+                    Width="100"
+                    Height="40"
+                    Orientation="Horizontal">
+                    <iconPacks:PackIconMaterial Kind="Delete" Style="{StaticResource Unifiedion}" />
+                    <TextBlock Style="{StaticResource UnifiedTextBlockStyle}" Text="删除" />
+                </StackPanel>
+            </Button>
+            <Button Command="{Binding LoadExcelCommand}" Style="{StaticResource menuButton}">
+                <StackPanel
+                    Width="100"
+                    Height="40"
+                    Orientation="Horizontal">
+                    <iconPacks:PackIconMaterial Kind="OpenInNew" Style="{StaticResource Unifiedion}" />
+                    <TextBlock Style="{StaticResource UnifiedTextBlockStyle}" Text="打开" />
+                </StackPanel>
+            </Button>
+        </StackPanel>
+        <DataGrid
+            Grid.Row="1"
+            Margin="5"
+            AlternatingRowBackground="#C7C7C7"
+            AutoGenerateColumns="False"
+            Background="#C7C7C7"
+            ColumnWidth="150"
+            EnableColumnVirtualization="True"
+            EnableRowVirtualization="True"
+            HorizontalScrollBarVisibility="Auto"
+            ItemsSource="{Binding SqliteDataTable, Mode=OneWay}"
+            RowBackground="#C7C7C7"
+            RowHeight="30"
+            VerticalScrollBarVisibility="Auto">
+            <DataGrid.Columns>
+                <!--  第一列，显示数据库中的第一列数据（比如 "No" 列）  -->
+                <DataGridTextColumn
+                    Width="50"
+                    Binding="{Binding [No]}"
+                    Header="No" />
+
+                <!--  第二列，显示时间数据，并设置格式（比如 "Time" 列）  -->
+                <DataGridTextColumn
+                    Width="150"
+                    Binding="{Binding [时间], StringFormat=\{0:yyyy-MM-dd HH:mm:ss\}}"
+                    Header="时间" />
+
+                <!--  第三列，显示环境温度（比如 "环境温度" 列）  -->
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [环境温度]}"
+                    Header="环境温度" />
+                <!--  第三列，显示环境温度（比如 "盘管中部温度" 列）  -->
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [盘管中部温度]}"
+                    Header="盘管中部温度" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [冷板出口温度]}"
+                    Header="冷板出口温度" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [冷凝出口温度]}"
+                    Header="冷凝出口温度" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [ECO液进温度]}"
+                    Header="ECO液进温度" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [ECO液出温度]}"
+                    Header="ECO液出温度" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [系统1吸气压力]}"
+                    Header="系统1吸气压力" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [系统1吸气饱和温度]}"
+                    Header="系统1吸气饱和温度" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [系统1吸气温度]}"
+                    Header="系统1吸气温度" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [系统1吸气过热度]}"
+                    Header="系统1吸气过热度" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [系统1排气压力]}"
+                    Header="系统1排气压力" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [系统1排气饱和温度]}"
+                    Header="系统1排气饱和温度" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [系统1排气温度]}"
+                    Header="系统1排气温度" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [系统1排气过热度]}"
+                    Header="系统1排气过热度" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [风机挡位]}"
+                    Header="风机挡位" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [第一组风机转速]}"
+                    Header="第一组风机转速" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [第二组风机转速]}"
+                    Header="第二组风机转速" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [第三组风机转速]}"
+                    Header="第三组风机转速" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [系统1压缩机状态]}"
+                    Header="系统1压缩机状态" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [系统1压缩机目标频率]}"
+                    Header="系统1压缩机目标频率" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [系统1压缩机运行频率]}"
+                    Header="系统1压缩机运行频率" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [系统1压缩机母线电压]}"
+                    Header="系统1压缩机母线电压" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [系统1压缩机IPM温度]}"
+                    Header="系统1压缩机IPM温度" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [系统1压缩机相电流]}"
+                    Header="系统1压缩机相电流" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [系统1压缩机实时功率]}"
+                    Header="系统1压缩机实时功率" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [系统1压缩机运行时间]}"
+                    Header="系统1压缩机运行时间" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [电子膨胀阀1步数]}"
+                    Header="电子膨胀阀1步数" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [电子膨胀阀2步数]}"
+                    Header="电子膨胀阀2步数" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [机组运行状态]}"
+                    Header="机组运行状态" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [系统连续运行时间]}"
+                    Header="系统连续运行时间" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [系统累计运行时间]}"
+                    Header="系统累计运行时间" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [压缩机累计运行时间]}"
+                    Header="压缩机累计运行时间" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [第一组风机累计运行时间]}"
+                    Header="第一组风机累计运行时间" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [第二组风机累计运行时间]}"
+                    Header="第二组风机累计运行时间" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [第三组风机累计运行时间]}"
+                    Header="第三组风机累计运行时间" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [风机1实时转速]}"
+                    Header="风机1实时转速" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [风机2实时转速]}"
+                    Header="风机2实时转速" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [PTC3累计运行时间]}"
+                    Header="PTC3累计运行时间" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [压缩机驱动故障代码]}"
+                    Header="压缩机驱动故障代码" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [风机驱动故障代码]}"
+                    Header="风机驱动故障代码" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [主阀前进口温度]}"
+                    Header="主阀前进口温度" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [主控软件版本]}"
+                    Header="主控软件版本" />
+
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding [EEP版本]}"
+                    Header="主EEP版本" />
+            </DataGrid.Columns>
+
+            <DataGrid.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Command="{Binding ImportCommand}" Header="加载数据/刷新数据" />
+                    <MenuItem Command="{Binding ExportToExcelCommand}" Header="全部保存" />
+                    <MenuItem Command="{Binding DeleteAllCommand}" Header="全部删除" />
+                    <MenuItem Command="{Binding LoadExcelCommand}" Header="打开文件" />
+                </ContextMenu>
+            </DataGrid.ContextMenu>
+        </DataGrid>
+    </Grid>
+</UserControl>

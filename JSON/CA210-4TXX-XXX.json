@@ -1,0 +1,146 @@
+[
+  {
+    "FunctionCode": "F0-01",
+    "SetValue": 2,
+    "TransmissionFactor": 1,
+    "Description": "电机控制方式：VF"
+  },
+  {
+    "FunctionCode": "F0-02",
+    "SetValue": 2,
+    "TransmissionFactor": 1,
+    "Description": "命令源选择：通讯命令通道"
+  },
+  {
+    "FunctionCode": "F0-03",
+    "SetValue": 9,
+    "TransmissionFactor": 1,
+    "Description": "频率源选择：通讯给定"
+  },
+  {
+    "FunctionCode": "F0-10",
+    "SetValue": 50,
+    "TransmissionFactor": 100,
+    "Description": "最大频率：Hz"
+  },
+  {
+    "FunctionCode": "F0-12",
+    "SetValue": 50,
+    "TransmissionFactor": 100,
+    "Description": "上限频率：Hz"
+  },
+  {
+    "FunctionCode": "F0-14",
+    "SetValue": 0,
+    "TransmissionFactor": 100,
+    "Description": "下限频率：Hz"
+  },
+  {
+    "FunctionCode": "F0-15",
+    "SetValue": 6,
+    "TransmissionFactor": 10,
+    "Description": "载波频率：kHz"
+  },
+  {
+    "FunctionCode": "F0-16",
+    "SetValue": 0,
+    "TransmissionFactor": 1,
+    "Description": "载波不随温度"
+  },
+  {
+    "FunctionCode": "F0-17",
+    "SetValue": 20,
+    "TransmissionFactor": 10,
+    "Description": "加速时间：s"
+  },
+  {
+    "FunctionCode": "F0-18",
+    "SetValue": 20,
+    "TransmissionFactor": 10,
+    "Description": "减速时间：s"
+  },
+  {
+    "FunctionCode": "F1-00",
+    "SetValue": 0,
+    "TransmissionFactor": 1,
+    "Description": "电机类型：异步机"
+  },
+  {
+    "FunctionCode": "F1-01",
+    "SetValue": 3.7,
+    "TransmissionFactor": 10,
+    "Description": "电机额定功率：kW"
+  },
+  {
+    "FunctionCode": "F1-02",
+    "SetValue": 380,
+    "TransmissionFactor": 1,
+    "Description": "电机额定电压：V"
+  },
+  {
+    "FunctionCode": "F1-03",
+    "SetValue": 9,
+    "TransmissionFactor": 10,
+    "Description": "电机额定电流：A"
+  },
+  {
+    "FunctionCode": "F1-04",
+    "SetValue": 50,
+    "TransmissionFactor": 100,
+    "Description": "电机额定频率：Hz"
+  },
+  {
+    "FunctionCode": "F1-05",
+    "SetValue": 1420,
+    "TransmissionFactor": 1,
+    "Description": "电机额定转速：RPM"
+  },
+  {
+    "FunctionCode": "F6-10",
+    "SetValue": 1,
+    "TransmissionFactor": 1,
+    "Description": "停机方式：自由停车"
+  },
+  {
+    "FunctionCode": "F9-09",
+    "SetValue": 10,
+    "TransmissionFactor": 1,
+    "Description": "故障复位次数"
+  },
+  {
+    "FunctionCode": "F9-11",
+    "SetValue": 60,
+    "TransmissionFactor": 1,
+    "Description": "故障复位间隔时间"
+  },
+  {
+    "FunctionCode": "FD-00",
+    "SetValue": 5,
+    "TransmissionFactor": 1,
+    "Description": "波特率：9600"
+  },
+  {
+    "FunctionCode": "FD-01",
+    "SetValue": 3,
+    "TransmissionFactor": 1,
+    "Description": "modbus数据格式：8-N-1"
+  },
+  {
+    "FunctionCode": "FD-02",
+    "SetValue": 4,
+    "TransmissionFactor": 1,
+    "Description": "本机地址"
+  },
+  {
+    "FunctionCode": "FD-03",
+    "SetValue": 4,
+    "TransmissionFactor": 1,
+    "Description": "默认"
+  },
+  {
+    "FunctionCode": "FD-04",
+    "SetValue": 15,
+    "TransmissionFactor": 10,
+    "Description": "通讯超时"
+  }
+]

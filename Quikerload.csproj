@@ -1,0 +1,47 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.22621.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>LOGO.ico</ApplicationIcon>
+    <AssemblyName>QuikerLoad-ESSENT</AssemblyName>
+    <RootNamespace>QuikerLoad</RootNamespace>
+  </PropertyGroup>
+	<ItemGroup>
+    <None Remove="Fonts\iconfont.ttf" />
+    <None Remove="Images\Companylogo.jpg" />
+    <None Remove="Images\Companylogo.png" />
+    <None Remove="Images\logo.png" />
+  </ItemGroup>
+	<ItemGroup>
+	  <Content Include="LOGO.ico" />
+	</ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.104.1" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
+    <PackageReference Include="LiveCharts.Wpf" Version="0.9.7" />
+    <PackageReference Include="Macross.ServiceModel.Extensions" Version="1.0.1" />
+    <PackageReference Include="MahApps.Metro.IconPacks" Version="5.0.1" />
+    <PackageReference Include="Microsoft.AspNet.WebApi.Client" Version="6.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.135" />
+    <PackageReference Include="System.Data.SQLite" Version="1.0.118" />
+    <PackageReference Include="System.Data.SQLite.Core" Version="1.0.119" />
+    <PackageReference Include="System.IO.Ports" Version="8.0.0" />
+    <PackageReference Include="System.ServiceModel.Http" Version="8.0.0" />
+    <PackageReference Include="System.ServiceModel.NetTcp" Version="8.0.0" />
+    <PackageReference Include="System.ServiceModel.Security" Version="6.0.0" />
+  </ItemGroup>
+	
+	<ItemGroup>
+    <Resource Include="Fonts\iconfont.ttf" />
+    <Resource Include="Images\Companylogo.jpg" />
+    <Resource Include="Images\Companylogo.png" />
+    <Resource Include="Images\logo.png" />
+  </ItemGroup>
+
+</Project>

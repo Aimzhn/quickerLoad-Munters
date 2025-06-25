@@ -1,9 +1,19 @@
-﻿<Application x:Class="DirectCooling.App"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="clr-namespace:DirectCooling"
-             StartupUri="MainWindow.xaml">
+﻿<Application
+    x:Class="QuickerLoad.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:QuickerLoad"
+    xmlns:view="clr-namespace:QuickerLoad.Views"
+    xmlns:viewModel="clr-namespace:QuickerLoad.ViewModels">
     <Application.Resources>
-         
+        <DataTemplate DataType="{x:Type viewModel:DataManagementViewModel}">
+            <view:DataManagementView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewModel:SerialPortViewModel}">
+            <view:SerialPortView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewModel:CA210_4TXX_XXXViewModel}">
+            <view:CA210_4TXX_XXXView />
+        </DataTemplate>
     </Application.Resources>
 </Application>
