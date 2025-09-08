@@ -1,13 +1,10 @@
-﻿using QuickerLoad.Converter;
-using QuickerLoad.Model;
-using QuickerLoad.Services;
-using QuickerLoad.ViewModels;
+﻿using QuickerLoad.ViewModels;
 using QuickerLoad.Views;
-using LiveCharts.Wpf;
 using Microsoft.Extensions.DependencyInjection;
 using System.Configuration;
 using System.Data;
 using System.Windows;
+using QuikerLoad.Helper;
 
 namespace QuickerLoad
 {
@@ -50,21 +47,13 @@ namespace QuickerLoad
             //REGISTER WINDOWS
             serviceCollection.AddTransient<MainWindow>();
 
-            //REGISTER SERVICES
-            serviceCollection.AddSingleton<IExcelService, ExcelService>();
-
             //REGISTER VIEW MODELS
             serviceCollection.AddSingleton<MainViewModel>();
-            serviceCollection.AddSingleton<DataManagementViewModel>();
             serviceCollection.AddSingleton<CA210_4TXX_XXXViewModel>();
-            serviceCollection.AddSingleton<DownloadViewModel>();
             serviceCollection.AddSingleton<SerialPortViewModel>();
-
-            //REGISTER MODELS
-            serviceCollection.AddSingleton<CA210_4TXX_XXXModel>();
+            serviceCollection.AddSingleton<ReadWriteSyncContext>();
 
             //REGISTER CONVERT
-            serviceCollection.AddSingleton<TransmissionValueConverter>();
             return serviceCollection.BuildServiceProvider();
         }
     }

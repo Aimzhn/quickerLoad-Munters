@@ -14,12 +14,17 @@
     mc:Ignorable="d">
 
     <UserControl.Resources>
-        <c:TransmissionValueConverter x:Key="TransmissionValueConverter" />
+        <c:BoolToReadingTextConverter x:Key="BoolToReadingTextConverter" />
+        <c:BoolToAlarmTextConverter x:Key="BoolToAlarmTextConverter" />
+        <c:AlarmValueToColorConverter x:Key="AlarmValueToColorConverter" />
+
+        <!--  公共样式  -->
         <Style x:Key="CenterCellStyle" TargetType="TextBlock">
             <Setter Property="HorizontalAlignment" Value="Center" />
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="TextAlignment" Value="Center" />
         </Style>
+
         <Style x:Key="menuButton" TargetType="Button">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="Foreground" Value="#F1F1F1" />
@@ -44,24 +49,47 @@
                 </Trigger>
             </Style.Triggers>
         </Style>
+
         <Style x:Key="UnifiedTextBlockStyle" TargetType="TextBlock">
             <Setter Property="FontFamily" Value="微软雅黑" />
-            <Setter Property="FontSize" Value="20" />
             <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
-        <Style x:Key="Unifiedion" TargetType="iconPacks:PackIconMaterial">
+
+        <Style x:Key="UnifiedIconStyle" TargetType="iconPacks:PackIconMaterial">
             <Setter Property="Width" Value="20" />
             <Setter Property="Height" Value="20" />
             <Setter Property="Margin" Value="5,0,8,0" />
             <Setter Property="HorizontalAlignment" Value="Left" />
             <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
-        <Style x:Key="UnifiedHeaderStyle" TargetType="DataGridColumnHeader">
-            <Setter Property="Height" Value="50" />
-            <Setter Property="FontFamily" Value="微软雅黑" />
-            <Setter Property="FontSize" Value="20" />
-            <Setter Property="HorizontalContentAlignment" Value="Center" />
-            <Setter Property="VerticalContentAlignment" Value="Center" />
+
+        <!--  传感器 Border 样式抽取  -->
+        <Style x:Key="SensorBorderStyle" TargetType="Border">
+            <Setter Property="Width" Value="170" />
+            <Setter Property="Height" Value="100" />
+            <Setter Property="Margin" Value="20,0,0,0" />
+            <Setter Property="Padding" Value="10" />
+            <Setter Property="BorderBrush" Value="#00FFFF" />
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Offset="0.0" Color="#FF0D1B2A" />
+                        <GradientStop Offset="0.5" Color="#FF1B263B" />
+                        <GradientStop Offset="1.0" Color="#FF415A77" />
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect
+                        BlurRadius="15"
+                        Opacity="0.5"
+                        ShadowDepth="0"
+                        Color="#00FFFF" />
+                </Setter.Value>
+            </Setter>
         </Style>
     </UserControl.Resources>
 
@@ -76,159 +104,198 @@
             Grid.Row="0"
             Margin="10"
             Orientation="Horizontal">
-            <Button Command="{Binding LoadJsonCommand}" Style="{StaticResource menuButton}">
-                <StackPanel
-                    Width="200"
-                    Height="40"
-                    Orientation="Horizontal">
-                    <iconPacks:PackIconMaterial Kind="OpenInNew" Style="{StaticResource Unifiedion}" />
-                    <TextBlock Style="{StaticResource UnifiedTextBlockStyle}" Text="选择驱动配置文件" />
-                </StackPanel>
-            </Button>
-            <Button
-                Command="{Binding DownloadCommand}"
-                CommandParameter="{Binding SelectedTable}"
-                Style="{StaticResource menuButton}">
-                <StackPanel
-                    Width="200"
-                    Height="40"
-                    Orientation="Horizontal">
-                    <iconPacks:PackIconMaterial Kind="Download" Style="{StaticResource Unifiedion}" />
-                    <TextBlock Style="{StaticResource UnifiedTextBlockStyle}" Text="Download" />
-                </StackPanel>
-            </Button>
             <!--<Button
-                Width="100"
-                Margin="0,0,10,0"
-                Command="{Binding DownloadCommand}"
-                CommandParameter="{Binding SelectedTable}"
-                Content="Download" />-->
-            <Button Command="{Binding SaveToDatabaseCommand}"
-                    CommandParameter="{Binding SelectedTable}"
-                    Style="{StaticResource menuButton}">
-                <StackPanel
-                    Width="200"
-                    Height="40"
-                    Orientation="Horizontal">
-                    <iconPacks:PackIconMaterial Kind="ContentSave" Style="{StaticResource Unifiedion}" />
-                    <TextBlock Style="{StaticResource UnifiedTextBlockStyle}" Text="保存到数据库" />
-                </StackPanel>
-            </Button>
-
-            <Button
-                Command="{Binding LoadTableFromDatabaseCommand}"
-                CommandParameter="{Binding SelectedTable}"
+                Width="160"
+                Height="50"
+                Command="{Binding ToggleRecvDataCommand}"
                 Style="{StaticResource menuButton}">
                 <StackPanel
-                    Width="200"
-                    Height="40"
+                    Width="160"
+                    Height="50"
                     Orientation="Horizontal">
-                    <iconPacks:PackIconMaterial Kind="Upload" Style="{StaticResource Unifiedion}" />
-                    <TextBlock Style="{StaticResource UnifiedTextBlockStyle}" Text="加载数据" />
+                    <iconPacks:PackIconMaterial
+                        Height="30"
+                        Foreground="#FF40FF"
+                        Kind="SmartCardReader"
+                        Style="{StaticResource UnifiedIconStyle}" />
+                    <TextBlock
+                        FontSize="30"
+                        Foreground="#FF40FF"
+                        Style="{StaticResource UnifiedTextBlockStyle}"
+                        Text="{Binding IsReading, Converter={StaticResource BoolToReadingTextConverter}, Mode=TwoWay}" />
                 </StackPanel>
-            </Button>
-
-            <!--  ListBox 用于显示所有表名  -->
-            <!--<ListBox
-                Width="200"
-                Margin="0,0,10,0"
-                HorizontalAlignment="Stretch"
-                VerticalAlignment="Stretch"
-                ItemsSource="{Binding AvailableTableNames}"
-                SelectedItem="{Binding SelectedTable}" />-->
-            <ComboBox
-                Width="200"
-                Margin="0,0,10,0"
-                HorizontalAlignment="Stretch"
-                VerticalAlignment="Stretch"
-                HorizontalContentAlignment="Center"
-                VerticalContentAlignment="Center"
-                DisplayMemberPath="."
-                ItemsSource="{Binding AvailableTableNames}"
-                SelectedItem="{Binding SelectedTable}">
-                <!--  控制显示框（选中项）居中  -->
-                <ComboBox.ItemContainerStyle>
-                    <Style TargetType="ComboBoxItem">
-                        <Setter Property="HorizontalContentAlignment" Value="Center" />
-                        <!--  控制下拉项居中  -->
-                    </Style>
-                </ComboBox.ItemContainerStyle>
-            </ComboBox>
-
-            <Button Command="{Binding InsatllDatabaseCommand}" Style="{StaticResource menuButton}">
-                <StackPanel
-                    Width="200"
-                    Height="40"
-                    Orientation="Horizontal">
-                    <iconPacks:PackIconMaterial Kind="Instagram" Style="{StaticResource Unifiedion}" />
-                    <TextBlock Style="{StaticResource UnifiedTextBlockStyle}" Text="安装参数表" />
-                </StackPanel>
-            </Button>
+            </Button>-->
         </StackPanel>
 
-        <!--  参数表格  -->
-        <DataGrid
+        <!--  传感器显示  -->
+        <StackPanel
             Grid.Row="1"
-            AlternatingRowBackground="#C7C7C7"
-            AutoGenerateColumns="False"
-            Background="#C7C7C7"
-            ColumnHeaderStyle="{StaticResource UnifiedHeaderStyle}"
-            EnableColumnVirtualization="True"
-            EnableRowVirtualization="True"
-            HorizontalScrollBarVisibility="Auto"
-            ItemsSource="{Binding Parameters, Mode=TwoWay}"
-            RowBackground="#C7C7C7"
-            RowHeight="50"
-            SelectedItem="{Binding SelectedParameter, Mode=TwoWay}"
-            VerticalScrollBarVisibility="Auto">
-            <DataGrid.Columns>
-                <DataGridTextColumn
-                    Width="200"
-                    Binding="{Binding FunctionCode}"
-                    ElementStyle="{StaticResource CenterCellStyle}"
-                    Header="功能码"
-                    IsReadOnly="True" />
+            Margin="10"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Orientation="Horizontal">
 
-                <DataGridTextColumn
-                    Width="*"
-                    Binding="{Binding Description}"
-                    ElementStyle="{StaticResource CenterCellStyle}"
-                    Header="参数含义"
-                    IsReadOnly="True" />
+            <!--  温度  -->
+            <Border Style="{StaticResource SensorBorderStyle}">
+                <StackPanel>
+                    <TextBlock
+                        FontFamily="Segoe UI"
+                        FontSize="13"
+                        FontWeight="SemiBold"
+                        Foreground="#CCCCCC"
+                        Text="温度"
+                        TextAlignment="Center"
+                        TextWrapping="Wrap" />
+                    <TextBlock
+                        FontFamily="Consolas"
+                        FontSize="20"
+                        FontWeight="Bold"
+                        Foreground="#FFFFFF"
+                        Text="{Binding P.Temperature}"
+                        TextAlignment="Center"
+                        TextWrapping="Wrap" />
+                    <TextBlock
+                        FontSize="12"
+                        Foreground="#AAAAAA"
+                        Text="℃"
+                        TextAlignment="Center" />
+                </StackPanel>
+            </Border>
 
-                <DataGridTextColumn
-                    Width="200"
-                    Binding="{Binding SetValue}"
-                    ElementStyle="{StaticResource CenterCellStyle}"
-                    Header="设定值" />
+            <!--  湿度  -->
+            <Border Style="{StaticResource SensorBorderStyle}">
+                <StackPanel>
+                    <TextBlock
+                        FontFamily="Segoe UI"
+                        FontSize="13"
+                        FontWeight="SemiBold"
+                        Foreground="#CCCCCC"
+                        Text="湿度"
+                        TextAlignment="Center"
+                        TextWrapping="Wrap" />
+                    <TextBlock
+                        FontFamily="Consolas"
+                        FontSize="20"
+                        FontWeight="Bold"
+                        Foreground="#FFFFFF"
+                        Text="{Binding P.Humidity}"
+                        TextAlignment="Center"
+                        TextWrapping="Wrap" />
+                    <TextBlock
+                        FontSize="12"
+                        Foreground="#AAAAAA"
+                        Text="RH%"
+                        TextAlignment="Center" />
+                </StackPanel>
+            </Border>
 
-                <DataGridTextColumn
-                    Width="200"
-                    Binding="{Binding TransmissionFactor}"
-                    ElementStyle="{StaticResource CenterCellStyle}"
-                    Header="传输倍率"
-                    IsReadOnly="True" />
+            <!--  含湿量  -->
+            <Border Style="{StaticResource SensorBorderStyle}">
+                <StackPanel>
+                    <TextBlock
+                        FontFamily="Segoe UI"
+                        FontSize="13"
+                        FontWeight="SemiBold"
+                        Foreground="#CCCCCC"
+                        Text="含湿量"
+                        TextAlignment="Center"
+                        TextWrapping="Wrap" />
+                    <TextBlock
+                        FontFamily="Consolas"
+                        FontSize="20"
+                        FontWeight="Bold"
+                        Foreground="#FFFFFF"
+                        Text="{Binding P.HumidityRatio}"
+                        TextAlignment="Center"
+                        TextWrapping="Wrap" />
+                    <TextBlock
+                        FontSize="12"
+                        Foreground="#AAAAAA"
+                        Text="g/kg d.a."
+                        TextAlignment="Center" />
+                </StackPanel>
+            </Border>
 
-                <DataGridTextColumn
-                    Width="200"
-                    ElementStyle="{StaticResource CenterCellStyle}"
-                    Header="传输值"
-                    IsReadOnly="True">
-                    <DataGridTextColumn.Binding>
-                        <MultiBinding Converter="{StaticResource TransmissionValueConverter }">
-                            <Binding Path="SetValue" />
-                            <Binding Path="TransmissionFactor" />
-                        </MultiBinding>
-                    </DataGridTextColumn.Binding>
-                </DataGridTextColumn>
+            <!--  高温报警  -->
+            <Border Style="{StaticResource SensorBorderStyle}">
+                <StackPanel>
+                    <TextBlock
+                        FontFamily="Segoe UI"
+                        FontSize="13"
+                        FontWeight="SemiBold"
+                        Foreground="#CCCCCC"
+                        Text="高温报警"
+                        TextAlignment="Center"
+                        TextWrapping="Wrap" />
+                    <TextBlock
+                        FontFamily="Consolas"
+                        FontSize="20"
+                        FontWeight="Bold"
+                        Foreground="{Binding P.HighTempertaureAlarm, Converter={StaticResource AlarmValueToColorConverter}}"
+                        Text="{Binding P.HighTempertaureAlarm}"
+                        TextAlignment="Center"
+                        TextWrapping="Wrap" />
+                    <TextBlock
+                        FontSize="12"
+                        Foreground="#AAAAAA"
+                        Text="{Binding Unit}"
+                        TextAlignment="Center" />
+                </StackPanel>
+            </Border>
 
-                <DataGridTextColumn
-                    Width="*"
-                    Binding="{Binding Address}"
-                    ElementStyle="{StaticResource CenterCellStyle}"
-                    Header="地址"
-                    IsReadOnly="True" />
-            </DataGrid.Columns>
-        </DataGrid>
+            <!--  高湿报警  -->
+            <Border Style="{StaticResource SensorBorderStyle}">
+                <StackPanel>
+                    <TextBlock
+                        FontFamily="Segoe UI"
+                        FontSize="13"
+                        FontWeight="SemiBold"
+                        Foreground="#CCCCCC"
+                        Text="高含湿量报警"
+                        TextAlignment="Center"
+                        TextWrapping="Wrap" />
+                    <TextBlock
+                        FontFamily="Consolas"
+                        FontSize="20"
+                        FontWeight="Bold"
+                        Foreground="{Binding P.HighHumidityAlarm, Converter={StaticResource AlarmValueToColorConverter}}"
+                        Text="{Binding P.HighHumidityAlarm}"
+                        TextAlignment="Center"
+                        TextWrapping="Wrap" />
+                    <TextBlock
+                        FontSize="12"
+                        Foreground="#AAAAAA"
+                        Text="{Binding Unit}"
+                        TextAlignment="Center" />
+                </StackPanel>
+            </Border>
+
+            <!--  高含湿量报警  -->
+            <Border Style="{StaticResource SensorBorderStyle}">
+                <StackPanel>
+                    <TextBlock
+                        FontFamily="Segoe UI"
+                        FontSize="13"
+                        FontWeight="SemiBold"
+                        Foreground="#CCCCCC"
+                        Text="高湿度报警"
+                        TextAlignment="Center"
+                        TextWrapping="Wrap" />
+                    <TextBlock
+                        FontFamily="Consolas"
+                        FontSize="20"
+                        FontWeight="Bold"
+                        Foreground="{Binding P.HighHumidityRatio, Converter={StaticResource AlarmValueToColorConverter}}"
+                        Text="{Binding P.HighHumidityRatio}"
+                        TextAlignment="Center"
+                        TextWrapping="Wrap" />
+                    <TextBlock
+                        FontSize="12"
+                        Foreground="#AAAAAA"
+                        Text="{Binding Unit}"
+                        TextAlignment="Center" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
     </Grid>
 </UserControl>

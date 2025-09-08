@@ -16,6 +16,11 @@ namespace QuickerLoad.Modlbus
             Read01 = 0x01,
 
             /// <summary>
+            /// Read Coil Status (FC01)
+            /// </summary>
+            Read02 = 0x02,
+
+            /// <summary>
             /// Read holding register (FC03)
             /// </summary>
             Read03 = 0x03,

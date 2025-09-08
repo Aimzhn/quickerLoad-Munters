@@ -6,7 +6,7 @@
     xmlns:local="clr-namespace:QuickerLoad"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:viewModel="clr-namespace:QuickerLoad.ViewModels"
-    Title="汇川驱动程序烧录工具"
+    Title="蒙特远程传输模块"
     Width="1271"
     Height="726"
     d:DataContext="{d:DesignInstance Type=viewModel:MainViewModel}"
@@ -116,7 +116,7 @@
                     Margin="85,0,0,0"
                     FontSize="25"
                     Foreground="#F1F1F1"
-                    Text="汇川驱动烧录工具" />
+                    Text="蒙特远程温湿度传输模块" />
 
                 <Border
                     Height="45"
@@ -134,16 +134,6 @@
                             IsChecked="True"
                             Style="{StaticResource NavTabButtonStyle}"
                             Tag="&#xe601;" />
-                        <!--<RadioButton
-                            Command="{Binding AlarmManagementRadioCheckedCommand}"
-                            Content="报警管理"
-                            Style="{StaticResource NavTabButtonStyle}"
-                            Tag="&#xe62e;" />-->
-                        <!--<RadioButton
-                            Command="{Binding DataManagementRadioCheckedCommand}"
-                            Content="数据管理"
-                            Style="{StaticResource NavTabButtonStyle}"
-                            Tag="&#xe602;" />-->
                         <RadioButton
                             Command="{Binding ShowCommunicateManagementCommand}"
                             Content="系统操作"
@@ -182,7 +172,7 @@
                         Margin="10,0"
                         VerticalAlignment="Center"
                         Foreground="White"
-                        Text="HELLO.ESSENT" />
+                        Text="HELLO.Munters" />
                     <Border
                         Width="30"
                         Height="30"
@@ -198,7 +188,7 @@
                                 Color="White" />
                         </Border.Effect>
                         <Border.Background>
-                            <ImageBrush ImageSource="Images/Companylogo.jpg" />
+                            <ImageBrush ImageSource="Images/logo.png" />
                         </Border.Background>
                     </Border>
                 </StackPanel>

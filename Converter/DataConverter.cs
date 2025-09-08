@@ -1,13 +1,11 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
-using System.Security.Cryptography.Xml;
 using System.Text;
 using System.Threading.Tasks;
+using System.Drawing;
 
-namespace QuickerLoad.Converter
+namespace QuikerLoad.Converter
 {
     public class DataConverter
     {
@@ -262,6 +260,37 @@ namespace QuickerLoad.Converter
         }
 
         /// <summary>
+        /// 将 Modbus RTU 响应中的位数据部分解析为布尔列表（适用于功能码 01 和 02）
+        /// </summary>
+        /// <param name="response">Modbus 从站的完整响应字节数组</param>
+        /// <param name="requestedCount">原始请求中所需读取的位数</param>
+        /// <returns>返回按位解析的布尔状态列表</returns>
+        public static List<bool> ConvertToBoolList(byte[] response, int requestedCount)
+        {
+            // 响应的第3个字节表示数据字节数（不含功能码、地址码和CRC）
+            int byteCount = response[2];
+
+            // 从响应中提取出数据部分，从第4个字节开始，长度为 byteCount
+            byte[] dataBytes = response.Skip(3).Take(byteCount).ToArray();
+
+            // 创建一个用于存储布尔值的列表
+            List<bool> result = new List<bool>();
+
+            // 遍历每个字节，将其每一位转换为布尔值（低位在前，bit0 是第一个）
+            foreach (byte b in dataBytes)
+            {
+                for (int i = 0; i < 8; i++)
+                {
+                    bool bitValue = (b & (1 << i)) != 0;
+                    result.Add(bitValue);
+                }
+            }
+
+            // 只返回请求数量对应的布尔值（忽略多余位）
+            return result.Take(requestedCount).ToList();
+        }
+
+        /// <summary>
         /// 读取位开关量状态
         /// </summary>
         /// <param name="BitArry">传入16位数据</param>
@@ -306,10 +335,33 @@ namespace QuickerLoad.Converter
         public static ushort[] BytesToUshort(byte[] data)
         {
             var result = new List<ushort>();
-            for (int i = 3; i < data.Length; i += 2)
+            if (data.Length == 8 && data[1] == 0x06)
             {
-                ushort DataArray = (ushort)((data[i] << 8) + data[i + 1]);
-                result.Add(DataArray);
+                // 功能码 06 的响应帧结构：返回的是写入确认地址和值
+                ushort address = (ushort)((data[2] << 8) + data[3]);
+                ushort value = (ushort)((data[4] << 8) + data[5]);
+                result.Add(address);
+                result.Add(value);
+            }
+            else if (data.Length == 7 && data[1] == 0x03 && data[2] == 0x02)
+            {
+                // 功能码 03 读一个保持寄存器返回的数据帧（7字节）
+                ushort singleValue = (ushort)((data[3] << 8) + data[4]);
+                result.Add(singleValue);
+            }
+            else if ((data.Length == 7) && (data[1] == 0x03 || data[1] == 0x04))
+            {
+                ushort value = (ushort)((data[3] << 8) + data[4]);
+                result.Add(value);
+            }
+            else
+            {
+                // 读功能码（03/04）结构：从数据字节开始是纯数据，每两个字节一个值
+                for (int i = 3; i < data.Length; i += 2)
+                {
+                    ushort DataArray = (ushort)((data[i] << 8) + data[i + 1]);
+                    result.Add(DataArray);
+                }
             }
             return result.ToArray(); //将 List<ushort> 转换为 ushort[]
         }

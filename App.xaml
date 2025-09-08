@@ -6,9 +6,6 @@
     xmlns:view="clr-namespace:QuickerLoad.Views"
     xmlns:viewModel="clr-namespace:QuickerLoad.ViewModels">
     <Application.Resources>
-        <DataTemplate DataType="{x:Type viewModel:DataManagementViewModel}">
-            <view:DataManagementView />
-        </DataTemplate>
         <DataTemplate DataType="{x:Type viewModel:SerialPortViewModel}">
             <view:SerialPortView />
         </DataTemplate>

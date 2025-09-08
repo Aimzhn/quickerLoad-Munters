@@ -1,5 +1,4 @@
-﻿using QuickerLoad.Model;
-using QuickerLoad.ViewModels;
+﻿using QuickerLoad.ViewModels;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -31,7 +30,14 @@ namespace QuickerLoad
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
+            // 先关闭主窗口
             this.Close();
+
+            // 彻底退出整个应用程序，包括所有线程
+            Environment.Exit(0);
+
+            // 或者使用下面的方式，也可以完全退出
+            Application.Current.Shutdown();
         }
 
         private void ButtonMinimize_Click(object sender, RoutedEventArgs e)
